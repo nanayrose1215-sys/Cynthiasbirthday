@@ -5,7 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod-docker@v1
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r27b
+          add-to-path: false
+      - name: Build Geode Mod
+        uses: geode-sdk/build-geode-mod@main
+        env:
+          ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
         with:
           target: android64
-          upload: true
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android64
+          path: build/*.geode
