@@ -8,6 +8,4 @@ jobs:
       - uses: geode-sdk/build-geode-mod-docker@v1
         with:
           target: android64
-          geode: "v5.11.2"
           upload: true
-
